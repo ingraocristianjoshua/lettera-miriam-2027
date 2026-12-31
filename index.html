@@ -7,137 +7,118 @@
 <title>Per Miriam ✨ Una lettera da Hogwarts</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Parisienne&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cinzel:wght@400;600;700&family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
 <style>
   :root{
     --parch:#f4e4bc; --parch2:#e6d2a2; --ink:#2c1e16; --wax:#8b1e1e;
     --gold:#d4af37; --emerald:#0f6b3f; --night:#050816;
+    --ew:min(86vw, 440px); --eh:calc(var(--ew) / 1.5);
   }
   *{box-sizing:border-box}
   html,body{margin:0;padding:0;min-height:100%}
   body{
-    font-family:'EB Garamond', Georgia, serif;
-    color:var(--ink);
-    background:var(--night);
-    overflow-x:hidden;
-    -webkit-tap-highlight-color:transparent;
-    -webkit-font-smoothing:antialiased;
+    font-family:'IM Fell English', Georgia, serif;
+    color:var(--ink); background:var(--night);
+    overflow-x:hidden; -webkit-tap-highlight-color:transparent; -webkit-font-smoothing:antialiased;
   }
-  .sky{
-    position:fixed; inset:0; z-index:0;
-    background:
-      radial-gradient(ellipse 120% 70% at 50% 0%, #17245a 0%, #0b1236 40%, #050816 75%, #02030a 100%);
-  }
+  .sky{position:fixed; inset:0; z-index:0;
+    background:radial-gradient(ellipse 120% 70% at 50% 0%, #17245a 0%, #0b1236 40%, #050816 75%, #02030a 100%);}
   #bg,#fx{position:fixed; inset:0; width:100%; height:100%; pointer-events:none}
-  #bg{z-index:1}
-  #fx{z-index:60}
+  #bg{z-index:1} #fx{z-index:60}
 
-  /* ============ SCHERMATA BUSTA ============ */
-  #stage{
-    position:fixed; inset:0; z-index:10;
-    display:flex; flex-direction:column; align-items:center; justify-content:center;
-    padding:24px 16px;
-    transition:opacity .9s ease, transform .9s ease;
-  }
+  /* ================= LA BUSTA ================= */
+  #stage{position:fixed; inset:0; z-index:10; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    padding:24px 16px; transition:opacity .9s ease, transform .9s ease;}
   #stage.gone{opacity:0; transform:translateY(40px) scale(.94); pointer-events:none}
 
-  .intro-title{
-    font-family:'Cinzel', serif; color:var(--gold);
-    letter-spacing:.35em; text-transform:uppercase; text-align:center;
-    font-size:clamp(.68rem, 2.6vw, .9rem);
-    margin:0 0 clamp(34px, 9vh, 70px);
-    text-shadow:0 0 14px rgba(212,175,55,.55);
-    opacity:0; animation:fadeIn 2s .3s forwards;
-  }
+  .intro-title{font-family:'Cinzel', serif; color:var(--gold); letter-spacing:.35em; text-transform:uppercase; text-align:center;
+    font-size:clamp(.68rem, 2.6vw, .9rem); margin:0 0 clamp(40px, 10vh, 80px);
+    text-shadow:0 0 14px rgba(212,175,55,.55); opacity:0; animation:fadeIn 2s 2.6s forwards;}
   .intro-title b{display:block; font-family:'Cinzel Decorative',serif; font-size:1.7em; letter-spacing:.12em; margin-top:6px; color:#f3d77a}
 
-  .envelope{
-    position:relative;
-    width:min(88vw, 420px);
-    aspect-ratio:5/4;
-    perspective:1400px;
-    animation:float 5s ease-in-out infinite, fadeIn 1.4s ease both;
+  .deliver{position:relative; width:var(--ew); height:var(--eh); perspective:1400px;
+    animation:deliver 3.6s cubic-bezier(.45,.05,.35,1) both;}
+  @keyframes deliver{
+    0%  {transform:translate(75vw,-65vh) scale(.42) rotate(-18deg)}
+    30% {transform:translate(30vw,-30vh) scale(.42) rotate(8deg)}
+    55% {transform:translate(0,-22vh) scale(.42) rotate(-8deg)}
+    76% {transform:translate(0,0) scale(1.04) rotate(3deg)}
+    88% {transform:translate(0,0) scale(.985) rotate(-1deg)}
+    100%{transform:none}
   }
-  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+  .deliver.landed{animation:float 5s ease-in-out infinite}
+  .deliver.opening{animation:none}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 
-  .env-back{
-    position:absolute; inset:0; border-radius:8px;
-    background:linear-gradient(#c7ab70, #b0924f);
-    box-shadow:0 30px 70px rgba(0,0,0,.65), 0 0 50px rgba(212,175,55,.18);
+  /* gufo */
+  .owl{position:absolute; left:50%; bottom:92%; z-index:20; font-size:150px; line-height:1; transform-origin:50% 100%;
+    pointer-events:none; animation:owlAway 3.6s cubic-bezier(.45,.05,.35,1) both;
+    filter:drop-shadow(0 8px 10px rgba(0,0,0,.5));}
+  .owl span{display:block; animation:flap .32s ease-in-out infinite}
+  @keyframes flap{0%,100%{transform:scaleY(1) translateY(0)}50%{transform:scaleY(.86) scaleX(1.06) translateY(8px)}}
+  @keyframes owlAway{
+    0%,55%{transform:translateX(-50%)}
+    76%{transform:translate(-120%,-140%) scale(.42) rotate(-12deg); opacity:1}
+    100%{transform:translate(-500%,-700%) scale(.3) rotate(-20deg); opacity:0}
   }
-  .peek{
-    position:absolute; left:6%; right:6%; top:5%; height:90%; z-index:2;
-    border-radius:3px;
-    background:radial-gradient(circle at 50% 40%, var(--parch) 55%, var(--parch2) 100%);
-    box-shadow:0 -2px 10px rgba(0,0,0,.2);
-    display:flex; flex-direction:column; align-items:center; padding-top:7%;
-    transition:transform 1.2s cubic-bezier(.22,1,.36,1);
-  }
-  .peek .mini-crest{width:16%; max-width:54px}
-  .peek .mini-title{font-family:'Cinzel',serif; font-size:clamp(.5rem,2vw,.7rem); letter-spacing:.2em; margin:6px 0 10px; color:var(--ink)}
-  .peek .lines{width:72%; flex:0 0 38%;
-    background:repeating-linear-gradient(to bottom, transparent 0 9px, rgba(44,30,22,.25) 9px 10px);}
-  .envelope.rise .peek{transform:translateY(-58%)}
 
-  .env-front{
-    position:absolute; inset:0; z-index:3; border-radius:8px;
+  .flipper{position:absolute; inset:0; transform-style:preserve-3d; transition:transform 1.05s cubic-bezier(.5,0,.25,1)}
+  .flipper.flipped{transform:rotateY(180deg)}
+  .face{position:absolute; inset:0; backface-visibility:hidden; -webkit-backface-visibility:hidden}
+  .face-back{transform:rotateY(180deg)}
+  .flipper.settled{transition:none; transform:none}
+  .flipper.settled .face-front{display:none}
+  .flipper.settled .face-back{transform:none}
+
+  /* fronte: indirizzo in inchiostro verde smeraldo */
+  .face-front{cursor:pointer; border-radius:6px;
     background:
-      linear-gradient(to top right, transparent 49.5%, rgba(90,60,20,.12) 50%, transparent 51%) left bottom/50% 100% no-repeat,
-      linear-gradient(to top left,  transparent 49.5%, rgba(90,60,20,.12) 50%, transparent 51%) right bottom/50% 100% no-repeat,
+      radial-gradient(ellipse at 20% 15%, rgba(255,255,240,.35), transparent 45%),
+      radial-gradient(ellipse at 85% 90%, rgba(139,90,43,.2), transparent 50%),
+      linear-gradient(160deg, #efdcae, #dcc28a);
+    box-shadow:0 30px 70px rgba(0,0,0,.65), 0 0 50px rgba(212,175,55,.18), inset 0 0 30px rgba(120,75,25,.3);}
+  .address{position:absolute; left:50%; top:52%; transform:translate(-50%,-50%); width:84%;
+    color:var(--emerald); font-style:italic; line-height:1.38; font-size:clamp(.86rem, 3.7vw, 1.18rem);
+    text-shadow:0 0 .6px rgba(15,107,63,.6);}
+  .address div:nth-child(1){font-size:1.22em; margin-bottom:2px}
+  .address div:nth-child(2){padding-left:1.2em}
+  .address div:nth-child(3){padding-left:2.4em}
+  .address div:nth-child(4){padding-left:3.6em}
+  .address div:nth-child(5){padding-left:4.8em}
+
+  /* retro: busta con lembo e sigillo */
+  .env-back{position:absolute; inset:0; border-radius:6px; background:linear-gradient(#c7ab70, #ad8f4c);
+    box-shadow:0 30px 70px rgba(0,0,0,.65), 0 0 50px rgba(212,175,55,.18);}
+  .peek{position:absolute; left:5%; right:5%; top:5%; height:90%; z-index:2; border-radius:3px;
+    background:radial-gradient(circle at 50% 40%, var(--parch) 55%, var(--parch2) 100%); box-shadow:0 -2px 10px rgba(0,0,0,.2);
+    display:flex; flex-direction:column; align-items:center; padding-top:5%; transition:transform 1.2s cubic-bezier(.22,1,.36,1);}
+  .peek svg{width:14%; max-width:56px}
+  .peek .mini-title{font-family:'Cinzel',serif; font-size:clamp(.45rem,1.8vw,.62rem); letter-spacing:.12em; margin:4px 0 8px}
+  .peek .lines{width:74%; flex:0 0 36%; background:repeating-linear-gradient(to bottom, transparent 0 8px, rgba(44,30,22,.25) 8px 9px)}
+  .deliver.rise .peek{transform:translateY(-60%)}
+  .env-front{position:absolute; inset:0; z-index:3; border-radius:6px;
+    background:
+      linear-gradient(to top right, transparent 49.5%, rgba(90,60,20,.13) 50%, transparent 51%) left bottom/50% 100% no-repeat,
+      linear-gradient(to top left,  transparent 49.5%, rgba(90,60,20,.13) 50%, transparent 51%) right bottom/50% 100% no-repeat,
       linear-gradient(165deg, #f1dfb3, #e0c690);
-    clip-path:polygon(0 0, 50% 50%, 100% 0, 100% 100%, 0 100%);
-  }
-  .address{
-    position:absolute; left:0; right:0; bottom:6%; z-index:4;
-    text-align:center; color:var(--emerald); line-height:1.05;
-    text-shadow:0 0 1px rgba(15,107,63,.4);
-    pointer-events:none;
-  }
-  .address .a1{font-style:italic; font-size:clamp(.85rem, 3.6vw, 1.1rem)}
-  .address .a2{font-family:'Parisienne', cursive; font-size:clamp(1.9rem, 8.5vw, 2.7rem); display:block; margin-top:2px}
-  .address .a3{font-style:italic; font-size:clamp(.62rem, 2.5vw, .78rem); opacity:.85; display:block; margin-top:2px}
+    clip-path:polygon(0 0, 50% 52%, 100% 0, 100% 100%, 0 100%);}
+  .flap-wrap{position:absolute; inset:0; z-index:5; transform-origin:50% 0; transition:transform 1s cubic-bezier(.55,0,.3,1);
+    filter:drop-shadow(0 5px 4px rgba(60,35,10,.35));}
+  .flap{position:absolute; inset:0; border-radius:6px 6px 0 0; background:linear-gradient(#ead7a8, #d5ba80); clip-path:polygon(0 0, 100% 0, 50% 56%);}
+  .deliver.open .flap-wrap{transform:rotateX(180deg)}
+  .deliver.behind .flap-wrap{z-index:1}
 
-  .flap-wrap{
-    position:absolute; inset:0; z-index:5;
-    transform-origin:50% 0;
-    transition:transform 1s cubic-bezier(.55,0,.3,1);
-    filter:drop-shadow(0 5px 4px rgba(60,35,10,.35));
-  }
-  .flap{
-    position:absolute; inset:0; border-radius:8px 8px 0 0;
-    background:linear-gradient(#ead7a8, #d5ba80);
-    clip-path:polygon(0 0, 100% 0, 50% 53%);
-  }
-  .envelope.open .flap-wrap{transform:rotateX(180deg)}
-  .envelope.behind .flap-wrap{z-index:1}
-
-  .seal{
-    position:absolute; left:50%; top:52%; z-index:7;
-    width:clamp(64px, 20vw, 86px); aspect-ratio:1;
-    transform:translate(-50%,-50%);
-    border:none; padding:0; cursor:pointer;
+  .seal{position:absolute; left:50%; top:55%; z-index:7; width:clamp(66px, 20vw, 90px); aspect-ratio:1; transform:translate(-50%,-50%);
+    border:none; padding:0; cursor:pointer; outline:none;
     border-radius:47% 53% 50% 50% / 53% 47% 53% 47%;
     background:radial-gradient(circle at 35% 30%, #c4372c 0%, #8b1e1e 50%, #560e0e 100%);
     box-shadow:0 5px 12px rgba(0,0,0,.5), inset 0 -5px 9px rgba(0,0,0,.35), inset 0 4px 7px rgba(255,200,180,.22);
-    display:grid; place-items:center;
-    animation:sealGlow 2.4s ease-in-out infinite;
-    outline:none;
-  }
-  .seal::before{
-    content:""; position:absolute; inset:13%; border-radius:50%;
-    border:2px solid rgba(40,0,0,.35);
-    box-shadow:inset 0 0 0 1px rgba(255,170,150,.18), 0 0 0 1px rgba(255,170,150,.12);
-  }
-  .seal::after{ /* goccia di ceralacca */
-    content:""; position:absolute; width:22%; height:22%; right:-6%; bottom:8%;
-    border-radius:50%; background:radial-gradient(circle at 35% 30%, #b3302a, #6a1212);
-  }
-  .seal span{
-    font-family:'Cinzel Decorative', serif; color:var(--gold);
-    font-size:clamp(1.6rem, 6vw, 2.2rem); line-height:1;
-    text-shadow:0 1px 0 #7a5d10, 0 0 8px rgba(212,175,55,.6);
-    position:relative; z-index:1;
-  }
+    display:grid; place-items:center; animation:sealGlow 2.4s ease-in-out infinite;}
+  .seal::before{content:""; position:absolute; inset:9%; border-radius:50%; border:2px solid rgba(40,0,0,.35);
+    box-shadow:inset 0 0 0 1px rgba(255,170,150,.18), 0 0 0 1px rgba(255,170,150,.12);}
+  .seal::after{content:""; position:absolute; width:22%; height:22%; right:-6%; bottom:6%; border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, #b3302a, #6a1212);}
+  .seal svg{width:58%; position:relative; z-index:1}
   @keyframes sealGlow{
     0%,100%{box-shadow:0 5px 12px rgba(0,0,0,.5), inset 0 -5px 9px rgba(0,0,0,.35), inset 0 4px 7px rgba(255,200,180,.22), 0 0 0 0 rgba(212,175,55,0)}
     50%{box-shadow:0 5px 12px rgba(0,0,0,.5), inset 0 -5px 9px rgba(0,0,0,.35), inset 0 4px 7px rgba(255,200,180,.22), 0 0 26px 6px rgba(212,175,55,.55)}
@@ -149,145 +130,108 @@
     100%{transform:translate(-50%,-50%) scale(1.7) rotate(18deg); opacity:0; filter:blur(8px) brightness(2)}
   }
 
-  .hint{
-    margin-top:clamp(28px, 6vh, 46px); text-align:center; max-width:340px;
-    font-style:italic; color:var(--parch2);
-    font-size:clamp(.95rem, 3.8vw, 1.1rem);
-    animation:fadeIn 1.5s 1s both, breathe 3s 2.5s ease-in-out infinite;
-    transition:opacity .5s;
-  }
-  .hint.hide{opacity:0 !important; animation:none}
+  .hint{margin-top:clamp(30px, 7vh, 50px); min-height:3em; text-align:center; max-width:340px; font-style:italic; color:var(--parch2);
+    font-size:clamp(.98rem, 3.9vw, 1.12rem); opacity:0; transition:opacity .5s;}
+  .hint.on{opacity:1; animation:breathe 3s .6s ease-in-out infinite}
   @keyframes breathe{0%,100%{opacity:.55}50%{opacity:1}}
   @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 
-  /* ============ LETTERA ============ */
-  #letter-view{
-    position:relative; z-index:20; display:none;
-    padding:max(22px, env(safe-area-inset-top)) 12px 70px;
-  }
+  /* ================= LA LETTERA ================= */
+  #letter-view{position:relative; z-index:20; display:none; padding:max(22px, env(safe-area-inset-top)) 12px 70px;}
   #letter-view.show{display:block}
 
-  .letter{
-    position:relative; max-width:660px; margin:0 auto;
-    padding:clamp(40px, 9vw, 70px) clamp(26px, 7vw, 64px) clamp(40px, 8vw, 64px);
-    border-radius:4px;
+  .sheet{position:relative; max-width:640px; margin:0 auto 34px; border-radius:2px;
+    padding:clamp(30px, 7vw, 58px) clamp(24px, 7vw, 60px) clamp(36px, 7vw, 58px);
     background:
-      radial-gradient(ellipse at 15% 8%, rgba(255,255,240,.45), transparent 40%),
-      radial-gradient(ellipse at 85% 92%, rgba(139,90,43,.22), transparent 45%),
-      radial-gradient(ellipse at 90% 15%, rgba(139,90,43,.12), transparent 35%),
-      radial-gradient(circle at 50% 50%, var(--parch) 55%, var(--parch2) 100%);
-    box-shadow:0 30px 80px rgba(0,0,0,.7), inset 0 0 70px rgba(120,75,25,.35), 0 0 60px rgba(212,175,55,.12);
-    clip-path:inset(0 0 100% 0);
-    animation:unroll 1.8s cubic-bezier(.65,0,.25,1) .1s forwards;
-  }
-  @keyframes unroll{to{clip-path:inset(0 0 0 0)}}
-  .letter::before{ /* grana della pergamena */
-    content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none; opacity:.35; mix-blend-mode:multiply;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .32 0 0 0 0 .15 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  }
-  .letter::after{ /* cornice */
-    content:""; position:absolute; inset:clamp(10px,2.5vw,16px); pointer-events:none;
-    border:3px double rgba(139,105,20,.7);
-    box-shadow:inset 0 0 0 5px transparent, inset 0 0 0 6px rgba(139,105,20,.25);
-  }
-  .corner{position:absolute; width:clamp(34px,8vw,48px); height:clamp(34px,8vw,48px); color:#8b6914; z-index:1}
-  .corner.tl{top:clamp(6px,1.6vw,10px); left:clamp(6px,1.6vw,10px)}
-  .corner.tr{top:clamp(6px,1.6vw,10px); right:clamp(6px,1.6vw,10px); transform:scaleX(-1)}
-  .corner.bl{bottom:clamp(6px,1.6vw,10px); left:clamp(6px,1.6vw,10px); transform:scaleY(-1)}
-  .corner.br{bottom:clamp(6px,1.6vw,10px); right:clamp(6px,1.6vw,10px); transform:scale(-1,-1)}
+      radial-gradient(ellipse at 12% 6%, rgba(255,255,240,.5), transparent 40%),
+      radial-gradient(ellipse at 88% 94%, rgba(139,90,43,.22), transparent 45%),
+      radial-gradient(ellipse at 92% 12%, rgba(139,90,43,.12), transparent 35%),
+      radial-gradient(ellipse at 6% 80%, rgba(139,90,43,.12), transparent 35%),
+      radial-gradient(circle at 50% 50%, #f6e8c4 50%, var(--parch2) 100%);
+    box-shadow:0 30px 80px rgba(0,0,0,.7), inset 0 0 60px rgba(120,75,25,.32), 0 0 60px rgba(212,175,55,.1);
+    clip-path:inset(0 0 100% 0); animation:unroll 1.7s cubic-bezier(.65,0,.25,1) both paused;}
+  .sheet.go{animation-play-state:running}
+  .sheet.second{transform:rotate(.6deg)}
+  @keyframes unroll{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+  .sheet::before{content:""; position:absolute; inset:0; pointer-events:none; opacity:.35; mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .32 0 0 0 0 .15 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
+  .sheet > *{position:relative}
 
-  .reveal{opacity:0; transform:translateY(10px); filter:blur(3px); animation:quill 1.1s ease forwards; animation-delay:var(--d,0s)}
-  @keyframes quill{to{opacity:1; transform:none; filter:none}}
+  /* inchiostro che si stende come scritto dalla piuma */
+  .ink{-webkit-mask-image:linear-gradient(90deg,#000 44%,transparent 56%); mask-image:linear-gradient(90deg,#000 44%,transparent 56%);
+    -webkit-mask-size:260% 100%; mask-size:260% 100%; -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat;
+    animation:ink var(--t,1.3s) ease-out var(--d,0s) both paused;}
+  .sheet.go .ink{animation-play-state:running}
+  @keyframes ink{from{-webkit-mask-position:100% 0; mask-position:100% 0}to{-webkit-mask-position:0 0; mask-position:0 0}}
 
-  .head{text-align:center; position:relative; z-index:1}
-  .crest{width:clamp(74px, 20vw, 100px); display:block; margin:0 auto 10px; filter:drop-shadow(0 3px 4px rgba(60,35,10,.35))}
-  .school{
-    font-family:'Cinzel', serif; font-weight:700; letter-spacing:.12em;
-    font-size:clamp(.95rem, 4.2vw, 1.35rem); line-height:1.35; margin:0;
-  }
-  .office{font-family:'Cinzel', serif; font-size:clamp(.72rem, 3vw, .9rem); letter-spacing:.18em; color:var(--wax); margin:8px 0 0}
-  .divider{display:flex; align-items:center; justify-content:center; gap:10px; color:#8b6914; margin:18px auto 22px; font-size:.95rem}
-  .divider::before,.divider::after{content:""; height:1px; width:min(28%,120px); background:linear-gradient(90deg, transparent, #8b6914, transparent)}
+  .head{text-align:center}
+  .crest{width:clamp(96px, 27vw, 140px); display:block; margin:0 auto 12px; filter:drop-shadow(0 3px 4px rgba(60,35,10,.35))}
+  .school{font-family:'Cinzel', serif; font-weight:700; letter-spacing:.06em; margin:0; line-height:1.25;
+    font-size:clamp(1.12rem, 5vw, 1.7rem);}
+  .school small{font-family:'IM Fell English', serif; font-style:italic; font-weight:400; text-transform:lowercase; font-size:.72em; letter-spacing:0}
+  .office{font-family:'IM Fell English SC', serif; font-size:clamp(.85rem, 3.4vw, 1rem); letter-spacing:.08em; color:var(--wax); margin:6px 0 0}
+  .head-line{margin:14px 0 0; font-size:clamp(.95rem, 3.8vw, 1.08rem)}
+  .head-line .sc{font-family:'IM Fell English SC', serif; letter-spacing:.04em}
+  .titles{font-style:italic; font-size:clamp(.75rem, 3vw, .86rem); line-height:1.4; margin:4px auto 0; max-width:440px; opacity:.88}
+  .rule{width:60%; height:1px; margin:20px auto 24px; background:linear-gradient(90deg, transparent, rgba(44,30,22,.45), transparent)}
 
-  .body{position:relative; z-index:1; font-size:clamp(1.08rem, 4.3vw, 1.28rem); line-height:1.72}
-  .body p{margin:0 0 1em}
-  .salute{font-style:italic; font-size:1.1em}
-  .dropcap::first-letter{
-    font-family:'Cinzel Decorative', serif; float:left; font-size:3.1em; line-height:.85;
-    padding:.06em .1em 0 0; color:var(--wax); text-shadow:0 1px 0 rgba(212,175,55,.6);
-  }
-  .year{
-    font-family:'Cinzel Decorative', serif; color:var(--wax); font-weight:700;
-    text-shadow:0 0 10px rgba(212,175,55,.55);
-    white-space:nowrap;
-  }
-  .sign{text-align:right; margin-top:1.4em}
-  .sign .love{font-style:italic}
-  .sign .wish{font-family:'Parisienne', cursive; font-size:clamp(2.1rem, 9vw, 2.8rem); color:var(--wax); display:block; line-height:1.2; margin-top:4px}
-  .sign .signer{font-family:'Parisienne', cursive; font-size:clamp(1.6rem, 6.5vw, 2rem); color:var(--ink); display:block; line-height:1.2; margin-top:2px}
-  .mini-seal{
-    display:inline-grid; place-items:center; width:46px; height:46px; margin-top:6px;
-    border-radius:47% 53% 50% 50% / 53% 47% 53% 47%;
-    background:radial-gradient(circle at 35% 30%, #c4372c, #8b1e1e 55%, #560e0e);
-    box-shadow:0 3px 6px rgba(0,0,0,.35), inset 0 -3px 5px rgba(0,0,0,.35);
-    color:var(--gold); font-size:1.1rem;
-  }
+  .body{font-size:clamp(1.08rem, 4.3vw, 1.27rem); line-height:1.66}
+  .body p{margin:0 0 .95em}
+  .year{font-family:'Cinzel Decorative', serif; color:var(--wax); font-weight:700; white-space:nowrap}
+  .closing{margin-top:1.4em}
+  .signature{font-family:'Mrs Saint Delafield', cursive; font-size:clamp(3rem, 13vw, 4rem); line-height:1; color:#1d1410; margin:.05em 0 0 .3em; display:block}
+  .signed-name{display:block; margin-top:.1em}
+  .signed-role{display:block; font-style:italic; font-size:.92em}
+  .ps{margin-top:1.4em; font-style:italic}
+  .ps .wish{font-family:'Mrs Saint Delafield', cursive; font-style:normal; font-size:2em; color:var(--wax); vertical-align:-.12em; margin-left:.15em}
 
-  .spell-wrap{text-align:center; margin-top:clamp(26px, 6vw, 38px); position:relative; z-index:1}
-  .spell-btn{
-    position:relative; overflow:hidden; cursor:pointer;
-    font-family:'Cinzel', serif; font-weight:700; letter-spacing:.06em;
-    font-size:clamp(.92rem, 3.8vw, 1.05rem);
-    color:#fbeec1; padding:15px 26px; border-radius:40px;
-    background:linear-gradient(135deg, #a42525, #6d1414);
-    border:2px solid var(--gold);
+  /* elenco del necessario */
+  .list-title{font-family:'Cinzel', serif; font-weight:700; text-align:center; font-size:clamp(1rem, 4.4vw, 1.35rem); letter-spacing:.06em; margin:0}
+  .list-sub{text-align:center; font-family:'IM Fell English SC', serif; letter-spacing:.06em; margin:6px 0 18px; font-size:clamp(.9rem, 3.6vw, 1.05rem)}
+  .list-h{font-family:'IM Fell English SC', serif; font-weight:400; letter-spacing:.12em; font-size:1.05em; margin:1.1em 0 .3em; text-decoration:underline; text-underline-offset:4px; text-decoration-thickness:1px}
+  .sheet ol, .sheet ul{margin:0 0 .4em; padding-left:1.6em}
+  .sheet li{margin:.2em 0}
+  .notice{font-family:'IM Fell English SC', serif; letter-spacing:.04em; font-size:.95em; margin-top:1.2em; text-align:center}
+
+  .spell-wrap{text-align:center; margin-top:clamp(14px, 4vw, 26px); padding:18px 0}
+  .spell-btn{position:relative; overflow:hidden; cursor:pointer; font-family:'Cinzel', serif; font-weight:700; letter-spacing:.05em;
+    font-size:clamp(.92rem, 3.8vw, 1.05rem); color:#fbeec1; padding:15px 26px; border-radius:40px;
+    background:linear-gradient(135deg, #a42525, #6d1414); border:2px solid var(--gold);
     box-shadow:0 6px 18px rgba(139,30,30,.45), 0 0 0 4px rgba(212,175,55,.18), inset 0 1px 0 rgba(255,255,255,.2);
-    transition:transform .2s, box-shadow .3s;
-    animation:btnGlow 2.6s ease-in-out infinite;
-  }
-  .spell-btn::after{
-    content:""; position:absolute; top:0; left:-60%; width:40%; height:100%;
-    background:linear-gradient(100deg, transparent, rgba(255,240,190,.55), transparent);
-    transform:skewX(-20deg); animation:shine 3.2s ease-in-out infinite;
-  }
+    transition:transform .2s; animation:btnGlow 2.6s ease-in-out infinite;}
+  .spell-btn::after{content:""; position:absolute; top:0; left:-60%; width:40%; height:100%;
+    background:linear-gradient(100deg, transparent, rgba(255,240,190,.55), transparent); transform:skewX(-20deg); animation:shine 3.2s ease-in-out infinite;}
   .spell-btn:active{transform:scale(.96)}
   .spell-btn:disabled{opacity:.75; cursor:default}
   @keyframes shine{0%,55%{left:-60%}100%{left:130%}}
   @keyframes btnGlow{0%,100%{box-shadow:0 6px 18px rgba(139,30,30,.45), 0 0 0 4px rgba(212,175,55,.18)}50%{box-shadow:0 6px 22px rgba(139,30,30,.55), 0 0 22px 6px rgba(212,175,55,.45)}}
 
-  .footer-note{
-    text-align:center; color:rgba(230,210,162,.55); font-style:italic; font-size:.9rem;
-    margin-top:26px; position:relative; z-index:20;
-  }
+  .scroll-hint{text-align:center; color:rgba(230,210,162,.7); font-style:italic; margin:-14px 0 26px; font-size:.95rem; animation:breathe 3s ease-in-out infinite; transition:opacity .6s}
 
-  /* ============ LUMOS + MESSAGGIO ============ */
-  #lumos{
-    position:fixed; inset:0; z-index:58; pointer-events:none; opacity:0;
-    background:radial-gradient(circle at 50% 60%, rgba(255,250,225,.95), rgba(244,220,140,.55) 35%, rgba(212,175,55,0) 75%);
-  }
+  /* ================= EFFETTI ================= */
+  #lumos{position:fixed; inset:0; z-index:58; pointer-events:none; opacity:0;
+    background:radial-gradient(circle at 50% 60%, rgba(255,250,225,.95), rgba(244,220,140,.55) 35%, rgba(212,175,55,0) 75%);}
   #lumos.go{animation:lumos 1.3s ease-out}
   @keyframes lumos{0%{opacity:0}12%{opacity:1}100%{opacity:0}}
 
-  #mischief{
-    position:fixed; inset:0; z-index:55; display:flex; align-items:center; justify-content:center;
-    padding:24px; pointer-events:none; opacity:0; transition:opacity .5s;
-  }
+  .mini-env{position:fixed; left:0; top:0; z-index:57; width:38px; height:26px; pointer-events:none; border-radius:2px;
+    background:linear-gradient(160deg,#f1dfb3,#d9bf86); box-shadow:0 4px 10px rgba(0,0,0,.45);}
+  .mini-env::before{content:""; position:absolute; inset:0; background:#cdb173; clip-path:polygon(0 0,100% 0,50% 58%)}
+  .mini-env::after{content:""; position:absolute; left:50%; top:52%; width:9px; height:9px; transform:translate(-50%,-50%); border-radius:50%; background:#8b1e1e}
+
+  #mischief{position:fixed; inset:0; z-index:55; display:flex; align-items:center; justify-content:center; padding:24px;
+    pointer-events:none; opacity:0; transition:opacity .5s;}
   #mischief.show{opacity:1; pointer-events:auto}
-  #mischief .card{
-    max-width:360px; text-align:center; padding:28px 26px 22px; border-radius:6px;
-    background:radial-gradient(circle at 50% 40%, var(--parch) 55%, var(--parch2) 100%);
-    border:2px solid var(--gold);
+  #mischief .card{max-width:360px; text-align:center; padding:28px 26px 22px; border-radius:4px;
+    background:radial-gradient(circle at 50% 40%, var(--parch) 55%, var(--parch2) 100%); border:2px solid var(--gold);
     box-shadow:0 20px 60px rgba(0,0,0,.7), 0 0 40px rgba(212,175,55,.45), inset 0 0 30px rgba(120,75,25,.3);
-    transform:scale(.6) rotate(-4deg); transition:transform .6s cubic-bezier(.34,1.56,.64,1);
-  }
+    transform:scale(.6) rotate(-4deg); transition:transform .6s cubic-bezier(.34,1.56,.64,1);}
   #mischief.show .card{transform:scale(1) rotate(0)}
   #mischief .msg{font-family:'Cinzel', serif; font-weight:600; font-size:clamp(1.15rem, 5vw, 1.4rem); line-height:1.45; margin:0}
-  #mischief .msg em{font-family:'Parisienne',cursive; font-style:normal; font-weight:400; font-size:1.35em; color:var(--wax); display:block; margin-bottom:4px}
+  #mischief .msg em{font-family:'Mrs Saint Delafield',cursive; font-style:normal; font-weight:400; font-size:1.7em; color:var(--wax); display:block; margin-bottom:2px}
   #mischief .tap{font-style:italic; font-size:.85rem; opacity:.6; margin-top:14px}
 
-  @media (prefers-reduced-motion: reduce){
-    .envelope{animation:none}
-  }
+  @media (prefers-reduced-motion: reduce){ .deliver.landed{animation:none} }
 </style>
 </head>
 <body>
@@ -295,65 +239,118 @@
 <div class="sky"></div>
 <canvas id="bg"></canvas>
 
-<!-- ============ LA BUSTA ============ -->
-<section id="stage" aria-label="Busta sigillata">
+<!-- ================= LA BUSTA ================= -->
+<section id="stage" aria-label="Busta da Hogwarts">
   <p class="intro-title">È arrivato un gufo per te<b>Capodanno 2027</b></p>
 
-  <div class="envelope" id="envelope">
-    <div class="env-back"></div>
-    <div class="peek" aria-hidden="true">
-      <svg class="mini-crest" viewBox="0 0 100 110"><use href="#crest-shape"/></svg>
-      <div class="mini-title">HOGWARTS</div>
-      <div class="lines"></div>
+  <div class="deliver" id="deliver">
+    <div class="owl" aria-hidden="true"><span>🦉</span></div>
+    <div class="flipper" id="flipper">
+      <!-- fronte -->
+      <div class="face face-front" id="front" role="button" aria-label="Gira la busta">
+        <div class="address">
+          <div>Alla Signorina Miriam</div>
+          <div>La Stanza più Luminosa</div>
+          <div>del Cuore di Cricchio</div>
+          <div>Notte di Capodanno</div>
+          <div>Anno 2027</div>
+        </div>
+      </div>
+      <!-- retro -->
+      <div class="face face-back">
+        <div class="env-back"></div>
+        <div class="peek" aria-hidden="true">
+          <svg viewBox="0 0 120 165"><use href="#crest-shape"/></svg>
+          <div class="mini-title">SCUOLA DI MAGIA E STREGONERIA DI HOGWARTS</div>
+          <div class="lines"></div>
+        </div>
+        <div class="env-front"></div>
+        <div class="flap-wrap"><div class="flap"></div></div>
+        <button class="seal" id="seal" aria-label="Rompi il sigillo e apri la lettera" disabled>
+          <svg viewBox="0 0 40 46" aria-hidden="true">
+            <g transform="translate(.8 .9)" fill="none" stroke="rgba(40,0,0,.55)" stroke-width="2.2">
+              <path d="M20 3 L36 8 V22 C36 33 28 40 20 43 C12 40 4 33 4 22 V8 Z"/>
+              <path d="M20 4 V42 M4 22 H36" stroke-width="1"/>
+              <text x="20" y="29" text-anchor="middle" font-family="Cinzel Decorative, serif" font-size="19" font-weight="700" fill="rgba(40,0,0,.55)" stroke="none">H</text>
+            </g>
+            <g fill="none" stroke="rgba(255,175,150,.5)" stroke-width="2.2">
+              <path d="M20 3 L36 8 V22 C36 33 28 40 20 43 C12 40 4 33 4 22 V8 Z"/>
+              <path d="M20 4 V42 M4 22 H36" stroke-width="1" opacity=".6"/>
+              <text x="20" y="29" text-anchor="middle" font-family="Cinzel Decorative, serif" font-size="19" font-weight="700" fill="#b8352b" stroke="rgba(255,175,150,.5)" stroke-width=".6">H</text>
+            </g>
+          </svg>
+        </button>
+      </div>
     </div>
-    <div class="env-front"></div>
-    <div class="address">
-      <span class="a1">Alla Signorina</span>
-      <span class="a2">Miriam</span>
-      <span class="a3">La stanza più luminosa del mio cuore · Ovunque tu sia</span>
-    </div>
-    <div class="flap-wrap"><div class="flap"></div></div>
-    <button class="seal" id="seal" aria-label="Rompi il sigillo e apri la lettera"><span>M</span></button>
   </div>
 
-  <p class="hint" id="hint">(Tocca il sigillo per rompere l'incantesimo e aprire la lettera)</p>
+  <p class="hint" id="hint"></p>
 </section>
 
-<!-- ============ LA LETTERA ============ -->
+<!-- ================= LA LETTERA ================= -->
 <main id="letter-view">
-  <article class="letter">
-    <svg class="corner tl" viewBox="0 0 50 50"><use href="#corner-shape"/></svg>
-    <svg class="corner tr" viewBox="0 0 50 50"><use href="#corner-shape"/></svg>
-    <svg class="corner bl" viewBox="0 0 50 50"><use href="#corner-shape"/></svg>
-    <svg class="corner br" viewBox="0 0 50 50"><use href="#corner-shape"/></svg>
-
+  <article class="sheet first" id="sheet1">
     <header class="head">
-      <svg class="crest reveal" style="--d:1.2s" viewBox="0 0 100 110" aria-hidden="true"><use href="#crest-shape"/></svg>
-      <h1 class="school reveal" style="--d:1.5s">SCUOLA DI MAGIA E STREGONERIA DI HOGWARTS</h1>
-      <p class="office reveal" style="--d:1.8s">Ufficio degli Auguri Straordinari</p>
-      <div class="divider reveal" style="--d:2s">✦ ❦ ✦</div>
+      <svg class="crest ink" viewBox="0 0 120 165" aria-hidden="true"><use href="#crest-shape"/></svg>
+      <h1 class="school ink">SCUOLA <small>di</small> MAGIA <small>e</small> STREGONERIA <small>di</small> HOGWARTS</h1>
+      <p class="office ink">Ufficio degli Auguri Straordinari</p>
+      <p class="head-line ink">Preside: <span class="sc">Albus Silente</span></p>
+      <p class="titles ink">(Ordine di Merlino, Prima Classe, Grande Mago, Stregone Capo, Supremo Pezzo Grosso, Confederazione Internazionale dei Maghi)</p>
+      <div class="rule ink"></div>
     </header>
 
     <div class="body">
-      <p class="salute reveal" style="--d:2.3s">Cara piccola Miriam,</p>
-      <p class="dropcap reveal" style="--d:2.8s">Siamo lieti di informarti che per il nuovo anno sei stata ufficialmente ammessa al <strong class="year">2027</strong>, il capitolo più magico che ci aspetta.</p>
-      <p class="reveal" style="--d:3.5s">Per i prossimi 365 giorni non ti serviranno bacchette o pozioni: basterà continuare a portare con te la tua luce, quel tuo sorriso capace di battere qualsiasi <em>Incanto Patronus</em> e la magia che sai creare ogni giorno.</p>
-      <p class="reveal" style="--d:4.2s">Il mio augurio più grande è che questo <strong class="year">2027</strong> sia pieno di sogni realizzati, risate che echeggiano come nella Sala Grande, e di noi due pronti a vivere nuove avventure insieme.</p>
-      <p class="reveal" style="--d:4.9s">Che sia un anno davvero indimenticabile, piccolo incantesimo.</p>
+      <p class="ink">Cara piccola Miriam,</p>
+      <p class="ink">Siamo lieti di informarti che per il nuovo anno sei stata ufficialmente ammessa al <strong class="year">2027</strong>, il capitolo più magico che ci aspetta.</p>
+      <p class="ink">Per i prossimi 365 giorni non ti serviranno bacchette o pozioni: basterà continuare a portare con te la tua luce, quel tuo sorriso capace di battere qualsiasi <em>Incanto Patronus</em> e la magia che sai creare ogni giorno.</p>
+      <p class="ink">Il mio augurio più grande è che questo <strong class="year">2027</strong> sia pieno di sogni realizzati, risate che echeggiano come nella Sala Grande, e di noi due pronti a vivere nuove avventure insieme.</p>
+      <p class="ink">Qui accluso troverai l'elenco di tutto il necessario per il nuovo anno. L'anno avrà inizio il 1° gennaio. Restiamo in attesa del tuo gufo entro e non oltre la mezzanotte del 31 dicembre.</p>
+      <p class="ink">Che sia un anno davvero indimenticabile, piccolo incantesimo.</p>
 
-      <div class="sign reveal" style="--d:5.5s">
-        <span class="love">Con tutto l'amore del mondo,</span>
-        <span class="wish">Buon 2027!</span>
-        <span class="signer">il tuo Cricchio</span>
-        <span class="mini-seal" aria-hidden="true">❤</span>
+      <div class="closing">
+        <span class="ink" style="display:block">Con tutto l'amore del mondo,</span>
+        <span class="signature ink" style="--t:2.2s">Cricchio</span>
+        <span class="signed-name ink">Cricchio</span>
+        <span class="signed-role ink">Custode del Cuore della Signorina Miriam</span>
       </div>
-    </div>
-
-    <div class="spell-wrap reveal" style="--d:6.1s">
-      <button class="spell-btn" id="spell">Lancia un incantesimo per il 2027 ✨</button>
+      <p class="ps ink">P.S. Buon 2027! <span class="wish">❤</span></p>
     </div>
   </article>
-  <p class="footer-note reveal" style="--d:6.6s">Consegnata via gufo · 31 dicembre 2026</p>
+
+  <p class="scroll-hint" id="scrollHint">⇣ Scorri: c'è un secondo foglio accluso ⇣</p>
+
+  <article class="sheet second" id="sheet2">
+    <h2 class="list-title ink">SCUOLA <small style="font-family:'IM Fell English',serif;font-style:italic;font-weight:400;text-transform:lowercase;font-size:.72em">di</small> MAGIA <small style="font-family:'IM Fell English',serif;font-style:italic;font-weight:400;text-transform:lowercase;font-size:.72em">e</small> STREGONERIA <small style="font-family:'IM Fell English',serif;font-style:italic;font-weight:400;text-transform:lowercase;font-size:.72em">di</small> HOGWARTS</h2>
+    <p class="list-sub ink">Elenco del Necessario per il 2027</p>
+    <div class="body">
+      <h3 class="list-h ink">Uniforme</h3>
+      <p class="ink" style="margin-bottom:.3em">Per il nuovo anno, la Signorina Miriam dovrà avere:</p>
+      <ol>
+        <li class="ink">Tre sorrisi da indossare ogni giorno (anche nelle giornate nuvolose).</li>
+        <li class="ink">Un mantello di coccole (taglia abbraccio, ripiegabile).</li>
+        <li class="ink">Un paio di guanti caldi, per le passeggiate d'inverno mano nella mano.</li>
+        <li class="ink">Una sciarpa con i colori della propria Casa.</li>
+      </ol>
+      <h3 class="list-h ink">Libri</h3>
+      <ul>
+        <li class="ink"><em>Manuale degli Incantesimi Felici (Volume 2027)</em></li>
+        <li class="ink"><em>Mille Avventure da Vivere in Due</em>, di Cricchio</li>
+        <li class="ink"><em>Storia della Magia Quotidiana</em></li>
+      </ul>
+      <h3 class="list-h ink">Altri accessori</h3>
+      <ul>
+        <li class="ink">1 bacchetta (facoltativa: la tua magia funziona benissimo anche senza)</li>
+        <li class="ink">1 calderone di cioccolata calda (misura standard n. 2)</li>
+        <li class="ink">1 Giratempo, per rivivere i momenti più belli</li>
+      </ul>
+      <p class="ink" style="margin-top:.8em">Gli studenti possono portare anche un gufo OPPURE un gatto OPPURE un Cricchio.</p>
+      <p class="notice ink">SI RICORDA CHE AL CRICCHIO NON È CONSENTITO STARE LONTANO DALLA SIGNORINA MIRIAM PER TROPPO TEMPO.</p>
+
+      <div class="spell-wrap ink">
+        <button class="spell-btn" id="spell">Lancia un incantesimo per il 2027 ✨</button>
+      </div>
+    </div>
+  </article>
 </main>
 
 <div id="lumos"></div>
@@ -366,34 +363,38 @@
 
 <canvas id="fx"></canvas>
 
-<!-- Simboli SVG riutilizzabili -->
+<!-- ================= SIMBOLI SVG ================= -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
-    <clipPath id="shieldClip">
-      <path d="M50 8 L88 20 V52 C88 78 70 94 50 102 C30 94 12 78 12 52 V20 Z"/>
-    </clipPath>
+    <clipPath id="shieldClip"><path d="M60 10 L104 22 V62 C104 98 84 120 60 132 C36 120 16 98 16 62 V22 Z"/></clipPath>
     <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#f7e08a"/><stop offset=".5" stop-color="#d4af37"/><stop offset="1" stop-color="#8b6914"/>
     </linearGradient>
+    <path id="mottoPath" d="M14 142 Q60 158 106 142"/>
     <g id="crest-shape">
+      <!-- stemma: Grifondoro, Serpeverde, Tassorosso, Corvonero -->
       <g clip-path="url(#shieldClip)">
-        <rect x="0" y="0" width="50" height="55" fill="#7f0909"/>
-        <rect x="50" y="0" width="50" height="55" fill="#0d6217"/>
-        <rect x="0" y="55" width="50" height="55" fill="#ecb939"/>
-        <rect x="50" y="55" width="50" height="55" fill="#0e1a40"/>
-        <rect x="46" y="0" width="8" height="110" fill="url(#goldGrad)"/>
-        <rect x="0" y="51" width="100" height="8" fill="url(#goldGrad)"/>
+        <rect x="0" y="0" width="60" height="68" fill="#740001"/>
+        <rect x="60" y="0" width="60" height="68" fill="#1a472a"/>
+        <rect x="0" y="68" width="60" height="80" fill="#ecb939"/>
+        <rect x="60" y="68" width="60" height="80" fill="#0e1a40"/>
+        <rect x="56" y="0" width="8" height="140" fill="url(#goldGrad)"/>
+        <rect x="0" y="64" width="120" height="8" fill="url(#goldGrad)"/>
       </g>
-      <path d="M50 8 L88 20 V52 C88 78 70 94 50 102 C30 94 12 78 12 52 V20 Z" fill="none" stroke="url(#goldGrad)" stroke-width="4"/>
-      <circle cx="50" cy="55" r="15" fill="#2c1e16" stroke="url(#goldGrad)" stroke-width="3"/>
-      <text x="50" y="62" text-anchor="middle" font-family="Cinzel Decorative, serif" font-weight="700" font-size="20" fill="url(#goldGrad)">H</text>
-      <path d="M50 0 l2 4 4 .5 -3 3 1 4 -4 -2 -4 2 1 -4 -3 -3 4 -.5z" fill="url(#goldGrad)"/>
-    </g>
-    <g id="corner-shape" fill="none" stroke="currentColor" stroke-linecap="round">
-      <path d="M4 46 V14 Q4 4 14 4 H46" stroke-width="2"/>
-      <path d="M10 46 V20 Q10 10 20 10 H46" stroke-width="1" opacity=".7"/>
-      <path d="M4 14 Q16 16 18 28 Q20 18 14 4" stroke-width="1.2"/>
-      <circle cx="17" cy="17" r="2.6" fill="currentColor" stroke="none"/>
+      <g font-size="22" text-anchor="middle" dominant-baseline="central">
+        <text x="38" y="44">🦁</text><text x="82" y="44">🐍</text>
+        <text x="38" y="94">🦡</text><text x="82" y="94">🦅</text>
+      </g>
+      <path d="M60 10 L104 22 V62 C104 98 84 120 60 132 C36 120 16 98 16 62 V22 Z" fill="none" stroke="url(#goldGrad)" stroke-width="4"/>
+      <path d="M60 54 L72 58 V68 C72 76 66 80 60 83 C54 80 48 76 48 68 V58 Z" fill="#2c1e16" stroke="url(#goldGrad)" stroke-width="2.4"/>
+      <text x="60" y="75" text-anchor="middle" font-family="Cinzel Decorative, serif" font-weight="700" font-size="17" fill="url(#goldGrad)">H</text>
+      <path d="M60 0 l2 4 4.4 .6 -3.2 3 .8 4.4 -4 -2.2 -4 2.2 .8 -4.4 -3.2 -3 4.4 -.6z" fill="url(#goldGrad)"/>
+      <!-- cartiglio col motto -->
+      <path d="M8 132 Q60 148 112 132 L116 146 Q60 164 4 146 Z" fill="#efdcae" stroke="url(#goldGrad)" stroke-width="1.6"/>
+      <path d="M8 132 L0 136 L4 146 Z M112 132 L120 136 L116 146 Z" fill="#c9ab6c"/>
+      <text font-family="Cinzel, serif" font-size="5.4" font-weight="700" letter-spacing=".25" fill="#2c1e16">
+        <textPath href="#mottoPath" startOffset="50%" text-anchor="middle">DRACO DORMIENS NUNQUAM TITILLANDUS</textPath>
+      </text>
     </g>
   </defs>
 </svg>
@@ -404,13 +405,13 @@
   const fx = document.getElementById('fx'), fctx = fx.getContext('2d');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let W = 0, H = 0, DPR = 1;
-  let stars = [], dust = [], shooting = null, nextShoot = performance.now() + 4000;
+  let stars = [], dust = [], shooting = null, nextShoot = performance.now() + 5000;
   const parts = [], rockets = [];
   const MAX_PARTS = 2200;
   const rand = (a, b) => a + Math.random() * (b - a);
   const pick = arr => arr[(Math.random() * arr.length) | 0];
   const GOLDS = ['#d4af37', '#f7e08a', '#fff4c2', '#e8c55a'];
-  const FIRE = [GOLDS, ['#ff6b5e', '#e0483e', '#ffd2b8'], ['#3fd68a', '#9cf2c4', '#e8fff2'], ['#d4af37', '#ff6b5e', '#fff4c2']];
+  const FIRE = [GOLDS, ['#ff6b5e', '#e0483e', '#ffd2b8'], ['#3fd68a', '#9cf2c4', '#e8fff2'], ['#d4af37', '#ff6b5e', '#fff4c2'], ['#6b8cff', '#c9d6ff', '#fff4c2']];
 
   function resize() {
     DPR = Math.min(window.devicePixelRatio || 1, 2);
@@ -420,10 +421,8 @@
       x.setTransform(DPR, 0, 0, DPR, 0, 0);
     }
     const n = Math.max(70, Math.min(260, Math.round(W * H / 4500)));
-    stars = Array.from({ length: n }, () => ({
-      x: Math.random() * W, y: Math.random() * H, r: rand(.3, 1.4),
-      ph: rand(0, 6.28), sp: rand(.0008, .003), gold: Math.random() < .3
-    }));
+    stars = Array.from({ length: n }, () => ({ x: Math.random() * W, y: Math.random() * H, r: rand(.3, 1.4),
+      ph: rand(0, 6.28), sp: rand(.0008, .003), gold: Math.random() < .3 }));
     const d = Math.max(18, Math.min(50, Math.round(W / 22)));
     dust = Array.from({ length: d }, () => newDust(true));
   }
@@ -442,26 +441,22 @@
     for (let i = 0; i < n; i++) {
       const a = Math.random() * Math.PI * 2;
       const s = (opts.ring ? rand(.85, 1) : Math.random()) * (opts.speed || 4);
-      spawn({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, g: opts.g ?? .04,
-        drag: opts.drag ?? .975, max: rand(opts.life?.[0] ?? 40, opts.life?.[1] ?? 80),
-        size: rand(opts.size?.[0] ?? 1, opts.size?.[1] ?? 2.6), color: pick(cols), star: Math.random() < (opts.stars ?? .35) });
+      spawn({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, g: opts.g ?? .04, drag: opts.drag ?? .975,
+        max: rand(opts.life?.[0] ?? 40, opts.life?.[1] ?? 80), size: rand(opts.size?.[0] ?? 1, opts.size?.[1] ?? 2.6),
+        color: pick(cols), star: Math.random() < (opts.stars ?? .35) });
     }
   }
   function drawSpark(ctx, x, y, s) {
     const k = s * 2.4;
-    ctx.beginPath();
-    ctx.moveTo(x, y - k);
-    ctx.quadraticCurveTo(x, y, x + k, y);
-    ctx.quadraticCurveTo(x, y, x, y + k);
-    ctx.quadraticCurveTo(x, y, x - k, y);
-    ctx.quadraticCurveTo(x, y, x, y - k);
+    ctx.beginPath(); ctx.moveTo(x, y - k);
+    ctx.quadraticCurveTo(x, y, x + k, y); ctx.quadraticCurveTo(x, y, x, y + k);
+    ctx.quadraticCurveTo(x, y, x - k, y); ctx.quadraticCurveTo(x, y, x, y - k);
     ctx.fill();
   }
 
-  /* ---------- fuochi d'artificio ---------- */
+  /* ---------- fuochi d'artificio dei gemelli Weasley ---------- */
   function launchRocket() {
-    const x = rand(W * .15, W * .85);
-    rockets.push({ x, y: H + 5, vx: rand(-.8, .8), vy: -rand(H * .011 + 7, H * .013 + 9) * .9, colors: pick(FIRE) });
+    rockets.push({ x: rand(W * .15, W * .85), y: H + 5, vx: rand(-.8, .8), vy: -rand(H * .011 + 7, H * .013 + 9) * .9, colors: pick(FIRE) });
   }
   function explode(r) {
     const n = Math.round(rand(70, 110) * (W < 500 ? .75 : 1));
@@ -481,19 +476,14 @@
     o.fillText('2027', ow / 2, oh / 2);
     const data = o.getImageData(0, 0, ow, oh).data;
     const step = Math.max(3, Math.round(fs / 30));
-    const top = H * .3 - oh / 2;
-    const now = performance.now();
-    const pts = [];
-    for (let y = 0; y < oh; y += step) for (let x = 0; x < ow; x += step)
-      if (data[(y * ow + x) * 4 + 3] > 128) pts.push([x, y + top]);
+    const top = H * .3 - oh / 2, now = performance.now();
     const btn = document.getElementById('spell').getBoundingClientRect();
     const sx = btn.left + btn.width / 2, sy = Math.min(H, btn.top + btn.height / 2);
-    for (const [tx, ty] of pts) {
-      spawn({ x: sx + rand(-30, 30), y: sy + rand(-10, 10), tx, ty, hold: now + rand(2600, 3200), ease: rand(.04, .09),
-        g: .05, drag: .98, max: rand(60, 110), size: rand(1.1, 2), color: pick(GOLDS), star: Math.random() < .25 });
-    }
+    for (let y = 0; y < oh; y += step) for (let x = 0; x < ow; x += step)
+      if (data[(y * ow + x) * 4 + 3] > 128)
+        spawn({ x: sx + rand(-30, 30), y: sy + rand(-10, 10), tx: x, ty: y + top, hold: now + rand(2600, 3200), ease: rand(.04, .09),
+          g: .05, drag: .98, max: rand(60, 110), size: rand(1.1, 2), color: pick(GOLDS), star: Math.random() < .25 });
   }
-
   function goldRain(ms) {
     const end = performance.now() + ms;
     (function drip() {
@@ -503,18 +493,35 @@
       if (performance.now() < end) requestAnimationFrame(drip);
     })();
   }
+  /* lettere che volano come dal camino di Privet Drive */
+  function flyLetters(n) {
+    for (let i = 0; i < n; i++) {
+      const el = document.createElement('div');
+      el.className = 'mini-env';
+      document.body.appendChild(el);
+      const fromLeft = Math.random() < .5;
+      const sx = fromLeft ? -60 : W + 20, sy = rand(H * .35, H * .95);
+      const ex = fromLeft ? W + 60 : -80, ey = rand(-60, H * .45);
+      const mx = (sx + ex) / 2 + rand(-W * .2, W * .2), my = Math.min(sy, ey) - rand(20, 120);
+      const r0 = rand(-40, 40);
+      const a = el.animate([
+        { transform: `translate(${sx}px,${sy}px) rotate(${r0}deg)` },
+        { transform: `translate(${mx}px,${my}px) rotate(${r0 + rand(-200, 200)}deg)` },
+        { transform: `translate(${ex}px,${ey}px) rotate(${r0 + rand(-400, 400)}deg)` }
+      ], { duration: rand(2200, 3600), delay: i * 110, easing: 'ease-in-out', fill: 'both' });
+      a.onfinish = () => el.remove();
+    }
+  }
 
   /* ---------- loop ---------- */
   let last = performance.now();
   function frame(now) {
     const dt = Math.min(3, (now - last) / 16.67); last = now;
 
-    // cielo
     bctx.clearRect(0, 0, W, H);
     for (const s of stars) {
       const a = .25 + .75 * (.5 + .5 * Math.sin(now * s.sp + s.ph));
-      bctx.globalAlpha = a;
-      bctx.fillStyle = s.gold ? '#f3d77a' : '#dfe6ff';
+      bctx.globalAlpha = a; bctx.fillStyle = s.gold ? '#f3d77a' : '#dfe6ff';
       bctx.beginPath(); bctx.arc(s.x, s.y, s.r, 0, 6.283); bctx.fill();
       if (s.r > 1.15) { bctx.globalAlpha = a * .25; drawSpark(bctx, s.x, s.y, s.r * 1.6); }
     }
@@ -529,7 +536,6 @@
       bctx.globalAlpha = d.a * tw; bctx.fillStyle = '#f7e08a';
       bctx.beginPath(); bctx.arc(x, d.y, d.r, 0, 6.283); bctx.fill();
     }
-    // stella cadente
     if (!reduce && !shooting && now > nextShoot) {
       shooting = { x: rand(W * .1, W * .9), y: rand(0, H * .35), vx: rand(6, 10) * (Math.random() < .5 ? -1 : 1), vy: rand(2.5, 4), life: 0 };
       nextShoot = now + rand(6000, 12000);
@@ -538,14 +544,12 @@
       const s = shooting; s.x += s.vx * dt; s.y += s.vy * dt; s.life += dt;
       const g = bctx.createLinearGradient(s.x, s.y, s.x - s.vx * 12, s.y - s.vy * 12);
       g.addColorStop(0, 'rgba(255,244,194,.95)'); g.addColorStop(1, 'rgba(255,244,194,0)');
-      bctx.globalAlpha = Math.max(0, 1 - s.life / 70);
-      bctx.strokeStyle = g; bctx.lineWidth = 1.6;
+      bctx.globalAlpha = Math.max(0, 1 - s.life / 70); bctx.strokeStyle = g; bctx.lineWidth = 1.6;
       bctx.beginPath(); bctx.moveTo(s.x, s.y); bctx.lineTo(s.x - s.vx * 12, s.y - s.vy * 12); bctx.stroke();
       if (s.life > 70) shooting = null;
     }
     bctx.globalAlpha = 1;
 
-    // effetti
     fctx.clearRect(0, 0, W, H);
     fctx.globalCompositeOperation = 'lighter';
     for (let i = rockets.length - 1; i >= 0; i--) {
@@ -567,8 +571,7 @@
         p.vx *= Math.pow(p.drag, dt); p.vy = p.vy * Math.pow(p.drag, dt) + p.g * dt;
         p.x += p.vx * dt; p.y += p.vy * dt; p.life += dt;
         if (p.life >= p.max || p.y > H + 20) { parts.splice(i, 1); continue; }
-        a = 1 - p.life / p.max;
-        a *= .75 + .25 * Math.sin(p.life * .5 + p.tw);
+        a = (1 - p.life / p.max) * (.75 + .25 * Math.sin(p.life * .5 + p.tw));
       }
       fctx.fillStyle = p.color;
       fctx.globalAlpha = a * .22;
@@ -577,8 +580,7 @@
       if (p.star) drawSpark(fctx, p.x, p.y, p.size);
       else { fctx.beginPath(); fctx.arc(p.x, p.y, p.size, 0, 6.283); fctx.fill(); }
     }
-    fctx.globalCompositeOperation = 'source-over';
-    fctx.globalAlpha = 1;
+    fctx.globalCompositeOperation = 'source-over'; fctx.globalAlpha = 1;
     requestAnimationFrame(frame);
   }
 
@@ -596,34 +598,104 @@
     burst(e.clientX, e.clientY, 16, { speed: 2.6, life: [25, 50], size: [.8, 2], stars: .6, g: .03 });
   }, { passive: true });
 
-  /* ---------- apertura della busta ---------- */
+  /* ---------- 1. arrivo del gufo ---------- */
+  const deliver = document.getElementById('deliver');
+  const flipper = document.getElementById('flipper');
+  const front = document.getElementById('front');
   const seal = document.getElementById('seal');
-  const env = document.getElementById('envelope');
+  const hint = document.getElementById('hint');
   const stage = document.getElementById('stage');
   const view = document.getElementById('letter-view');
+  let canFlip = false;
+
+  function setHint(text) {
+    hint.classList.remove('on');
+    setTimeout(() => { hint.textContent = text; hint.classList.add('on'); }, 350);
+  }
+  setTimeout(() => { // atterraggio della busta
+    const r = deliver.getBoundingClientRect();
+    burst(r.left + r.width / 2, r.top + r.height * .8, 40, { speed: 3.5, life: [30, 60], stars: .5, g: .02 });
+  }, 2750);
+  deliver.addEventListener('animationend', e => {
+    if (e.animationName !== 'deliver') return;
+    deliver.classList.add('landed');
+    deliver.querySelector('.owl').remove();
+    canFlip = true;
+    setHint('(Tocca la busta per girarla)');
+  });
+
+  /* ---------- 2. si gira la busta ---------- */
+  front.addEventListener('click', () => {
+    if (!canFlip) return;
+    canFlip = false;
+    hint.classList.remove('on');
+    flipper.classList.add('flipped');
+    const r = deliver.getBoundingClientRect();
+    burst(r.left + r.width / 2, r.top + r.height / 2, 30, { speed: 4, life: [25, 50], stars: .6, g: .01 });
+  });
+  flipper.addEventListener('transitionend', e => {
+    if (e.target !== flipper || !flipper.classList.contains('flipped') || flipper.classList.contains('settled')) return;
+    flipper.classList.add('settled');
+    seal.disabled = false;
+    setHint("(Tocca il sigillo per rompere l'incantesimo e aprire la lettera)");
+  });
+
+  /* ---------- 3. si rompe il sigillo ---------- */
   seal.addEventListener('click', () => {
+    seal.disabled = true;
     const r = seal.getBoundingClientRect();
     const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
     burst(cx, cy, 90, { speed: 6, life: [45, 90], size: [1, 3], stars: .55, g: .06 });
     burst(cx, cy, 40, { speed: 3, ring: true, life: [30, 50], size: [1, 2], colors: ['#fff4c2', '#ffffff'] });
     burst(cx, cy, 18, { speed: 2.5, life: [40, 70], size: [1.5, 3], colors: ['#c4372c', '#8b1e1e'], stars: 0, g: .12 });
     seal.classList.add('break');
-    document.getElementById('hint').classList.add('hide');
-    setTimeout(() => env.classList.add('open'), 450);
-    setTimeout(() => env.classList.add('behind', 'rise'), 1400);
+    hint.classList.remove('on');
+    deliver.classList.add('opening');
+    setTimeout(() => deliver.classList.add('open'), 450);
+    setTimeout(() => deliver.classList.add('behind', 'rise'), 1400);
     setTimeout(() => {
-      const er = env.getBoundingClientRect();
+      const er = deliver.getBoundingClientRect();
       burst(er.left + er.width / 2, er.top, 50, { speed: 4, life: [40, 80], stars: .6, g: .03 });
     }, 2100);
     setTimeout(() => {
       stage.classList.add('gone');
       view.classList.add('show');
       scrollTo(0, 0);
+      startSheets();
     }, 2700);
     setTimeout(() => { stage.style.display = 'none'; }, 3700);
-  }, { once: true });
+  });
 
-  /* ---------- incantesimo finale ---------- */
+  /* ---------- 4. la lettera si scrive da sola ---------- */
+  function prepareInk(sheet, base) {
+    let d = base;
+    sheet.querySelectorAll('.ink').forEach(el => {
+      const len = (el.textContent || '').trim().length;
+      const t = Math.min(2.4, .7 + len / 120);
+      el.style.setProperty('--d', d.toFixed(2) + 's');
+      if (!el.style.getPropertyValue('--t')) el.style.setProperty('--t', t.toFixed(2) + 's');
+      d += Math.min(1.6, .25 + len / 160);
+    });
+  }
+  function startSheets() {
+    const s1 = document.getElementById('sheet1'), s2 = document.getElementById('sheet2');
+    prepareInk(s1, 1.3);
+    prepareInk(s2, .9);
+    requestAnimationFrame(() => s1.classList.add('go'));
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (en.isIntersecting) {
+          en.target.classList.add('go');
+          const sh = document.getElementById('scrollHint');
+          sh.style.animation = 'none'; sh.style.opacity = '0';
+          io.disconnect();
+        }
+      });
+    }, { threshold: .12 });
+    setTimeout(() => io.observe(s2), 1500);
+  }
+
+  /* ---------- 5. incantesimo finale ---------- */
   const spell = document.getElementById('spell');
   const lumos = document.getElementById('lumos');
   const mischief = document.getElementById('mischief');
@@ -637,6 +709,7 @@
     for (let i = 0; i < n; i++) setTimeout(launchRocket, 150 + i * rand(200, 300));
     setTimeout(form2027, 700);
     goldRain(2600);
+    flyLetters(W < 500 ? 12 : 18);
     setTimeout(() => {
       mischief.classList.add('show');
       clearTimeout(msgTimer);
